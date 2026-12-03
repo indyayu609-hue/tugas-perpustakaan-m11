@@ -17,7 +17,8 @@ $array = mysqli_fetch_all($data, MYSQLI_ASSOC);
 <body>
 
     <h2>Data Anggota Perpustakaan</h2>
-
+    <a href="tampil_anggota.php">
+        <button>Lihat Data Anggota</button>
     <table border="1" cellpadding="6" cellspacing="0">
         <thead>
             <tr>
@@ -28,7 +29,10 @@ $array = mysqli_fetch_all($data, MYSQLI_ASSOC);
                 <th>No HP</th>
                 <th>Jenis Anggota</th>
                 <th>Alamat</th>
+                <th>Edit</th>
+                <th>Aksi</th>
             </tr>
+            <action
         </thead>
         <tbody>
             <?php
@@ -43,6 +47,16 @@ $array = mysqli_fetch_all($data, MYSQLI_ASSOC);
                     <td><?php echo htmlspecialchars($ar['no_hp']); ?></td>
                     <td><?php echo htmlspecialchars($ar['jenis_anggota']); ?></td>
                     <td><?php echo htmlspecialchars($ar['alamat']); ?></td>
+                    <td>
+                        <a href="edit_anggota.php?id=<?= $ar['id']; ?>">Edit</a>
+                    </td>
+                    <td>
+                        <form action="hapus_anggota.php" method="POST";
+                        style="display:iniline;" onesubmit="return confirm('Yakin Anda Ingin Menghapus Data ini?');">
+                        <input type="hidden" name="id" value="<?= $ar['id']; ?>">
+                        <button type="submit">Hapus</button>
+                        </form>
+                    </td>
                 </tr>
             <?php } ?>
         </tbody>
